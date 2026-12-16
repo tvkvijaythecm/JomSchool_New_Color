@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Jomkumpul Campus",
+  "short_name": "Campus",
+  "description": "School wallet, student QR cards and canteen checkout",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffd1eb",
+  "theme_color": "#ffd1eb",
+  "icons": [
+    { "src": "campus-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "campus-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

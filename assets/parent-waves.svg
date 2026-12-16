@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="rose" x2="0.3" y2="1"><stop stop-color="#ffd5ed"/><stop offset="1" stop-color="#ff96ce"/></linearGradient>
+  <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#ffdaef"/><stop offset="1" stop-color="#fffafd"/></linearGradient>
+ </defs>
+ <path fill="url(#rose)" d="M0 212Q145 40 280 0H0ZM1480 0Q1270 90 1120 380L1460 510Q1570 280 1672 230V0Z"/>
+ <path fill="url(#cloud)" d="M0 525L16 529C80 340 308 300 412 470Q570 325 660 477C745 343 935 368 985 550Q1430 680 1672 505V941H0Z"/>
+ <path fill="#ffe4f3" d="M0 710C200 780 160 1010 450 890S870 1110 1672 645V941H0Z"/>
+ <path fill="url(#rose)" d="M0 757Q210 830 450 941H0ZM940 941C1300 912 1450 830 1672 713V941Z"/>
+ <path fill="#ff6bb0" d="M0 876C240 790 300 935 730 941H0ZM1370 941Q1560 870 1672 870V941Z"/>
+</svg>

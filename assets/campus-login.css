@@ -1,0 +1,210 @@
+/* Jomkumpul Campus — sign-in page, built from the brand mockups (phone + desktop). */
+
+@font-face { font-family: "Krona One"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/assets/krona-one-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Krona One"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/assets/krona-one-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(/assets/caveat-latin-500-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(/assets/caveat-latin-ext-500-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+.campus-login {
+  /* brand values from the mockup */
+  --login-ink: #1f2328;
+  --login-muted: #6b7280;
+  --login-line: #d9dce1;
+  --login-pink: #ec4f84;
+  --login-pink-dark: #d93d71;
+  --login-link: #1877f2;
+  --login-red: #e11d2e;
+  --login-wave: #fbd3e3;
+  --login-wave-2: #fde7f0;
+  --login-headline: linear-gradient(90deg, #f04a12 0%, #ec2033 45%, #e0217c 100%);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  color: var(--login-ink);
+  background: #fff;
+  font-family: "Inter Variable", "Noto Sans Tamil Variable", system-ui, sans-serif;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+/* Pink waves, top and bottom (phone) */
+.campus-login::before, .campus-login::after {
+  content: ""; position: absolute; left: 0; right: 0; z-index: -1; pointer-events: none;
+  background-repeat: no-repeat; background-size: 100% 100%;
+}
+.campus-login::before {
+  top: 0; height: 120px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v38c-40 26-92 18-140 6C190 26 140 4 92 16 54 26 26 48 0 46z' fill='%23fde7f0'/%3E%3Cpath d='M0 0h400v18c-48 16-96 10-146-2C196 2 150-4 104 8 66 18 30 34 0 30z' fill='%23fbd3e3'/%3E%3C/svg%3E");
+}
+.campus-login::after {
+  bottom: 0; height: 140px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140h400V74c-44-30-98-26-150-6-52 20-104 30-158 14C52 70 22 70 0 80z' fill='%23fde7f0'/%3E%3Cpath d='M0 140h400v-36c-52-18-104-6-156 8-56 15-110 20-164 4-30-9-56-8-80 2z' fill='%23fbd3e3'/%3E%3C/svg%3E");
+}
+
+.login-hero, .login-panel { width: 100%; max-width: 440px; }
+.login-hero { display: grid; justify-items: center; text-align: center; }
+
+.login-logo { display: block; height: auto; }
+.login-logo-phone { width: min(78%, 330px); margin-bottom: 18px; }
+.login-logo-desktop { display: none; }
+
+/* Headline: two gradient lines, second line set to the right */
+.login-headline {
+  margin: 0; display: grid; justify-items: start; width: fit-content; max-width: 100%;
+  font-family: "Krona One", "Inter Variable", sans-serif; font-weight: 400;
+  font-size: clamp(15px, 5vw, 26px); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap;
+  text-transform: uppercase; font-style: normal;
+}
+.login-headline span {
+  display: block; transform: skewX(-12deg);
+  background: var(--login-headline); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.login-headline span + span { margin-inline-start: 1.1em; }
+html:lang(en) .login-headline span + span::after, html:lang(ms) .login-headline span::after { content: "."; }
+body:has(.campus-login) { background: #fff; }
+.login-tagline {
+  margin: 10px 0 6px; font-family: "Caveat", cursive; font-weight: 500;
+  font-size: clamp(26px, 8vw, 36px); line-height: 1.1; color: #3b3f46;
+}
+.login-illustration { width: 100%; height: auto; margin-top: 4px; }
+
+/* Tamil: script with no capitals, heavy italic, own gradient per line */
+.campus-login.is-tamil .login-headline {
+  font-family: "Noto Sans Tamil Variable", sans-serif; font-weight: 800; text-transform: none;
+  font-size: clamp(18px, 6vw, 36px); line-height: 1.3; justify-items: center; white-space: normal; text-align: center;
+}
+.campus-login.is-tamil .login-headline span:first-child { background: linear-gradient(90deg, #f04a12, #ec2033); -webkit-background-clip: text; background-clip: text; }
+.campus-login.is-tamil .login-headline span + span { margin-inline-start: 0; background: linear-gradient(90deg, #d9126a, #b8128c); -webkit-background-clip: text; background-clip: text; }
+.campus-login.is-tamil .login-tagline {
+  font-family: "Noto Sans Tamil Variable", sans-serif; font-weight: 750; font-style: italic;
+  font-size: clamp(13px, 3.9vw, 17px); color: #1f2328;
+}
+
+/* Form */
+.login-panel { margin-top: 8px; display: grid; }
+#login-form { display: grid; gap: 0; margin: 0; }
+#login-form > label {
+  font-size: 14px; font-weight: 600; color: var(--login-ink); margin: 14px 0 6px;
+}
+#login-form > label:first-child { margin-top: 4px; }
+.login-field { position: relative; }
+.login-field-icon {
+  position: absolute; left: 14px; top: 50%; translate: 0 -50%;
+  width: 18px; height: 18px; color: #2b2f36; pointer-events: none;
+}
+.campus-login .login-field input {
+  width: 100%; min-height: 46px; padding: 10px 14px 10px 44px;
+  font: 400 16px/1.3 "Inter Variable", "Noto Sans Tamil Variable", sans-serif; color: var(--login-ink);
+  background: #fff; border: 1.5px solid var(--login-line); border-radius: 12px;
+  box-shadow: 0 1px 2px #1018280d;
+}
+.campus-login .login-field input::placeholder { color: #8a8f98; }
+.campus-login .login-field input:focus {
+  outline: none; border-color: var(--login-pink); box-shadow: 0 0 0 3px #ec4f8433;
+}
+
+.login-options {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px 16px; margin-top: 16px;
+}
+.campus-login .login-remember {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  font-size: 14px; font-weight: 450; color: var(--login-ink); cursor: pointer;
+}
+.login-remember input {
+  appearance: none; width: 18px; height: 18px; margin: 0; flex: none;
+  border: 1.5px solid #7a7f88; border-radius: 50%; background: #fff; cursor: pointer; display: grid; place-items: center;
+}
+.login-remember input:checked { border-color: var(--login-pink); }
+.login-remember input:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--login-pink); }
+.login-remember input:focus-visible { outline: 2px solid var(--login-pink); outline-offset: 2px; }
+
+.login-link {
+  border: 0; background: none; padding: 2px 0; color: var(--login-link);
+  font: 600 14px/1.3 "Inter Variable", "Noto Sans Tamil Variable", sans-serif; cursor: pointer;
+}
+.login-link:hover { text-decoration: underline; }
+.login-link:focus-visible { outline: 2px solid var(--login-link); outline-offset: 2px; border-radius: 4px; }
+
+#login-form .error { margin: 12px 0 0; min-height: 0; color: #c81e3a; font-size: 13px; font-weight: 550; }
+#login-form .error:empty { margin: 0; }
+
+.login-submit {
+  margin-top: 22px; width: 100%; min-height: 46px; border: 0; border-radius: 12px;
+  background: linear-gradient(180deg, var(--login-pink), var(--login-pink-dark)); color: #fff;
+  font: 600 16px/1 "Inter Variable", "Noto Sans Tamil Variable", sans-serif; letter-spacing: 0.01em;
+  box-shadow: 0 6px 14px -6px #d93d7199; cursor: pointer; transition: filter .15s;
+}
+.login-submit:hover { filter: brightness(0.96); }
+.login-submit:focus-visible { outline: 3px solid #ec4f8466; outline-offset: 2px; }
+
+.login-signup {
+  margin: 18px 0 0; text-align: center; font-size: 14px; color: var(--login-ink);
+}
+.login-signup .login-link { font-size: 14px; margin-inline-start: 6px; }
+
+/* Language pill: red outline, red chevron tab */
+.login-language { justify-self: end; margin-top: 22px; }
+.campus-login .language-control {
+  position: relative; display: inline-flex; align-items: center;
+  border: 1.5px solid var(--login-red); border-radius: 999px; overflow: hidden;
+  background: #fff; padding: 0; gap: 0; box-shadow: none;
+}
+.campus-login .language-control > svg { display: none; }
+.campus-login .language-control .form-select {
+  appearance: none; -webkit-appearance: none; border: 0; box-shadow: none; border-radius: 0;
+  min-height: 32px; padding: 4px 46px 4px 16px; font: 500 13px/1.2 "Inter Variable", "Noto Sans Tamil Variable", sans-serif;
+  color: #3b3f46; cursor: pointer;
+  background: linear-gradient(90deg, #fff calc(100% - 34px), var(--login-red) 0) no-repeat;
+}
+.campus-login .language-control::after {
+  content: ""; position: absolute; right: 9px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.campus-login .language-control .form-select:focus, .campus-login .language-control .form-select:focus-visible { outline: none; box-shadow: none; }
+.campus-login .language-control:has(.form-select:focus-visible) { box-shadow: 0 0 0 3px #e11d2e40; }
+
+.campus-login .offline-banner { position: fixed; left: 50%; bottom: 16px; translate: -50%; margin: 0; z-index: 2; }
+
+/* Desktop: illustration left, sign-in right, language at the top right, no waves */
+@media (width >= 992px) {
+  .campus-login {
+    grid-template-columns: minmax(0, 634fr) minmax(380px, 475fr);
+    align-content: center; align-items: center; justify-items: stretch;
+    column-gap: clamp(48px, 7.2vw, 104px);
+    max-width: 1300px; margin-inline: auto; padding: 72px 32px 40px;
+  }
+  .campus-login::before, .campus-login::after { display: none; }
+  .login-hero { max-width: 660px; width: 100%; justify-self: stretch; justify-items: start; text-align: start; }
+  .login-logo-phone { display: none; }
+  .login-headline { font-size: clamp(22px, 2.15vw, 32px); margin-inline-start: 4%; }
+  .login-tagline { justify-self: end; margin: 6px 0 0 0; font-size: clamp(28px, 2.8vw, 42px); }
+  .login-illustration { width: 90%; margin-top: 4px; }
+  .campus-login.is-tamil .login-headline { font-size: clamp(28px, 2.9vw, 42px); justify-items: start; }
+  .campus-login.is-tamil .login-tagline { justify-self: end; font-size: clamp(16px, 1.4vw, 20px); }
+  .login-panel { max-width: 475px; justify-self: start; }
+  .login-logo-desktop { display: block; width: min(78%, 370px); justify-self: center; margin-bottom: 56px; }
+  #login-form > label { font-size: 15px; margin: 0 0 6px; }
+  #login-form > .login-field + label { margin-top: 26px; }
+  #login-form .login-field input { min-height: 46px; height: 46px; font-size: 15px; }
+  .login-options { margin-top: 18px; }
+  .login-remember, .campus-login .login-options .login-link { font-size: 15px; }
+  .login-submit { min-height: 50px; font-size: 17px; margin-top: 22px; }
+  .login-signup, .login-signup .login-link { font-size: 15px; }
+  .login-panel { position: relative; }
+  .login-language { position: absolute; top: -70px; right: -22px; margin: 0; }
+  .campus-login .language-control .form-select { min-height: 28px; height: 28px; font-size: 12px; padding: 2px 42px 2px 14px; }
+  .campus-login .language-control::after { width: 14px; height: 14px; right: 8px; }
+}

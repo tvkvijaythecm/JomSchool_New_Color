@@ -1,0 +1,119 @@
+/* Jomkumpul Campus — brand layer: carries the sign-in page's look (pink, orange-to-magenta
+   gradient, Krona One headings, soft waves, red language pill) into all three portals.
+   Loaded after campus-pro.css. Colours follow --highlight, so the Highlight color picker still works. */
+
+:root {
+  --brand-ink: color-mix(in srgb, var(--highlight) 86%, #3a0a1c);
+  --brand-gradient: linear-gradient(100deg,
+    color-mix(in srgb, var(--highlight) 45%, #f04a12) 0%,
+    color-mix(in srgb, var(--highlight) 55%, #ec2033) 45%,
+    color-mix(in srgb, var(--highlight) 80%, #b8128c) 100%);
+  --brand-soft: color-mix(in srgb, var(--highlight) 10%, #fff);
+  --brand-softer: color-mix(in srgb, var(--highlight) 5%, #fff);
+  --blue: var(--brand-ink);
+  --tint: var(--brand-soft);
+  --canvas: color-mix(in srgb, var(--highlight) 3%, #f7f7f9);
+  --line: color-mix(in srgb, var(--highlight) 7%, #e6e7ec);
+  --control-line: color-mix(in srgb, var(--highlight) 8%, #d6d8de);
+  --card-shadow: 0 1px 2px #1018280a, 0 4px 14px -8px color-mix(in srgb, var(--highlight) 30%, transparent);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140h400V74c-44-30-98-26-150-6-52 20-104 30-158 14C52 70 22 70 0 80z' fill='%23fde7f0'/%3E%3Cpath d='M0 140h400v-36c-52-18-104-6-156 8-56 15-110 20-164 4-30-9-56-8-80 2z' fill='%23fbd3e3'/%3E%3C/svg%3E");
+  --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v38c-40 26-92 18-140 6C190 26 140 4 92 16 54 26 26 48 0 46z' fill='%23fde7f0'/%3E%3Cpath d='M0 0h400v18c-48 16-96 10-146-2C196 2 150-4 104 8 66 18 30 34 0 30z' fill='%23fbd3e3'/%3E%3C/svg%3E");
+}
+
+/* Page headings: Krona One with the sign-in gradient */
+.portal-main .page-heading h1 {
+  font-family: "Krona One", "Inter Variable", sans-serif; font-weight: 400;
+  font-size: var(--fs-h1); line-height: 1.35; letter-spacing: 0;
+  background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text;
+  color: transparent; width: fit-content; max-width: 100%; padding-block: 2px;
+}
+html:lang(ta) .portal-main .page-heading h1 {
+  font-family: "Noto Sans Tamil Variable", sans-serif; font-weight: 800; font-style: italic; line-height: 1.5;
+}
+.portal-main .page-heading h1:focus { outline: none; }
+.eyebrow { color: var(--brand-ink); }
+.page-heading p { color: var(--muted); }
+
+/* Buttons: pink gradient like the Sign In button */
+.button.primary, .button.primary:hover {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--highlight) 82%, #fff), var(--highlight));
+  border-color: transparent; color: #fff;
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--highlight) 80%, transparent);
+}
+.button.primary:hover { filter: brightness(0.95); }
+.button.primary:disabled { background: var(--highlight); opacity: 0.4; filter: none; box-shadow: none; }
+.button.outline:hover { border-color: color-mix(in srgb, var(--highlight) 45%, var(--line)); color: var(--brand-ink); }
+.pos-category:hover .button, .pos-category input:checked + .button {
+  background: var(--brand-soft); border-color: var(--highlight); color: var(--brand-ink);
+}
+
+/* Form fields: rounded like the sign-in fields */
+.portal-main .form-control, .portal-main .form-select, dialog .form-control, dialog .form-select {
+  border-radius: 12px; border-width: 1.5px;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--highlight); box-shadow: 0 0 0 3px color-mix(in srgb, var(--highlight) 22%, transparent);
+}
+
+/* Cards */
+.panel, .card { border-color: var(--line); }
+.wallet-card { background: var(--brand-gradient); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--highlight) 90%, transparent); }
+.wallet-card .button.white { color: color-mix(in srgb, var(--highlight) 86%, #3a0a1c); }
+
+/* Top bar: thin gradient line under it, red language pill */
+.page-chrome { border-bottom: 0; box-shadow: inset 0 -1px 0 var(--line); }
+.page-chrome::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--brand-gradient); opacity: 0.9;
+}
+.chrome-trail strong { color: var(--brand-ink); }
+.utility-tile:hover, .chrome-actions .icon-button:hover { background: var(--brand-softer); color: var(--brand-ink); border-color: color-mix(in srgb, var(--highlight) 30%, var(--line)); }
+.chrome-actions .language-control {
+  position: relative; border: 1.5px solid #e11d2e; border-radius: 999px; overflow: hidden;
+  background: var(--paper); padding: 0; gap: 0; box-shadow: none; min-height: 38px;
+}
+.chrome-actions .language-control > svg { display: none; }
+.chrome-actions .language-control .form-select {
+  appearance: none; -webkit-appearance: none; border: 0; border-radius: 0; box-shadow: none;
+  min-height: 35px; padding: 4px 46px 4px 16px; font-weight: 550; color: var(--ink); cursor: pointer;
+  background: linear-gradient(90deg, transparent calc(100% - 34px), #e11d2e 0) no-repeat;
+}
+.chrome-actions .language-control::after {
+  content: ""; position: absolute; right: 9px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.chrome-actions .language-control .form-select:focus { box-shadow: none; outline: none; }
+.chrome-actions .language-control:has(.form-select:focus-visible) { box-shadow: 0 0 0 3px #e11d2e40; }
+
+/* Content area: soft pink wave at the top, as on the sign-in page */
+.app-body { position: relative; isolation: isolate; }
+.app-body::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 120px; z-index: -1; pointer-events: none;
+  background: var(--wave-top) no-repeat top / 100% 100%; opacity: 0.75;
+}
+
+/* Sidebar: pink active item with a gradient bar, waves at the bottom */
+.sidebar-nav .nav-button { position: relative; }
+.sidebar-nav .nav-button.active { background: var(--brand-soft); color: var(--brand-ink); }
+.sidebar-nav .nav-button.active::before {
+  content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--brand-gradient);
+}
+.sidebar-nav .nav-button:not(.active):hover { background: var(--brand-softer); color: var(--brand-ink); }
+.app-sidebar { isolation: isolate; }
+.app-sidebar .eyebrow { color: var(--brand-ink); }
+@media (width >= 992px) {
+  .app-sidebar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; z-index: -1; pointer-events: none;
+    background: var(--wave) no-repeat bottom / 100% 100%;
+  }
+  .sidebar-foot { position: relative; }
+  .sidebar-foot .button.outline { background: var(--paper); }
+}
+
+/* Avatars, badges, small accents */
+.sidebar-avatar { background: var(--brand-soft); color: var(--brand-ink); }
+.portal-nav .nav-button.active { color: var(--brand-ink); }
+.portal-nav .nav-button.active .nav-icon { background: var(--brand-soft); }
+.portal-nav { box-shadow: 0 -1px 0 var(--line), 0 -6px 18px -12px color-mix(in srgb, var(--highlight) 40%, transparent); }
+.button.text, a { color: var(--brand-ink); }
+.highlight-choice[aria-pressed="true"] { border-color: var(--highlight); }

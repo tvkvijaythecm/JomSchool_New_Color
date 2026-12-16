@@ -1,0 +1,124 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: JK-Campus WhatsApp verification using Cognito custom challenges and SendZen
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Description: Exact JK-Campus origin without a trailing slash
+  SendZenApiKey:
+    Type: String
+    NoEcho: true
+  WhatsAppFrom:
+    Type: String
+  WhatsAppTemplate:
+    Type: String
+  WhatsAppLanguage:
+    Type: String
+    Default: en_US
+
+Resources:
+  DeliveryLimits:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  ChallengeTriggers:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: triggers.handler
+      CodeUri: .
+      Timeout: 5
+      Environment:
+        Variables:
+          SENDZEN_API_KEY: !Ref SendZenApiKey
+          WHATSAPP_FROM: !Ref WhatsAppFrom
+          WHATSAPP_TEMPLATE_NAME: !Ref WhatsAppTemplate
+          WHATSAPP_LANG_CODE: !Ref WhatsAppLanguage
+
+  VerificationPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub '${AWS::StackName}-verification'
+      LambdaConfig:
+        PreSignUp: !GetAtt ChallengeTriggers.Arn
+        DefineAuthChallenge: !GetAtt ChallengeTriggers.Arn
+        CreateAuthChallenge: !GetAtt ChallengeTriggers.Arn
+        VerifyAuthChallengeResponse: !GetAtt ChallengeTriggers.Arn
+
+  CognitoInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ChallengeTriggers
+      Principal: cognito-idp.amazonaws.com
+      SourceArn: !GetAtt VerificationPool.Arn
+
+  VerificationClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref VerificationPool
+      GenerateSecret: true
+      ExplicitAuthFlows: [ALLOW_CUSTOM_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      AuthSessionValidity: 5
+
+  VerificationHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods: [POST, OPTIONS]
+        AllowHeaders: [content-type]
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 2
+        ThrottlingBurstLimit: 5
+
+  VerificationApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: api.handler
+      CodeUri: .
+      Timeout: 12
+      Environment:
+        Variables:
+          OTP_POOL_ID: !Ref VerificationPool
+          OTP_CLIENT_ID: !Ref VerificationClient
+          OTP_RATE_TABLE: !Ref DeliveryLimits
+          OTP_ALLOWED_ORIGIN: !Ref AllowedOrigin
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: cognito-idp:DescribeUserPoolClient
+              Resource: !GetAtt VerificationPool.Arn
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt DeliveryLimits.Arn
+      Events:
+        Start:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VerificationHttpApi
+            Path: /start
+            Method: POST
+        Verify:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VerificationHttpApi
+            Path: /verify
+            Method: POST
+
+Outputs:
+  VerificationApiUrl:
+    Value: !Sub 'https://${VerificationHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
